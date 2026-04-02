@@ -1,14 +1,15 @@
 <div align="center">
+  <img src="./pictures/ReactDance_Logo.png" alt="ReactDance Logo" height="80">
   <h1>ReactDance: Hierarchical Representation for High-Fidelity and Coherent Long-Form Reactive Dance Generation (ICLR 2026)</h1>
 </div>
 
 <div align="center">
 
-[![arXiv](https://img.shields.io/badge/arXiv-2505.05589-b31b1b.svg)](https://arxiv.org/abs/2505.05589) [![Project Page](https://img.shields.io/badge/Project_Page-ReactDance-blue.svg)](https://ripemangobox.github.io/ReactDance/)
+[![arXiv](https://img.shields.io/badge/arXiv-2505.05589-b31b1b.svg)](https://arxiv.org/abs/2505.05589) [![Project Page](https://img.shields.io/badge/Project_Page-ReactDance-blue.svg)](https://ripemangobox.github.io/ReactDance/) [![Visitors](https://visitor-badge.laobi.icu/badge?page_id=RipeMangoBox.ReactDance)](https://github.com/RipeMangoBox/ReactDance)
 
 </div>
 
-![ReactDance Teaser](./pictures/Teaser.jpg)
+![ReactDance Poster](./pictures/Poster.png)
 
 [[Project Page](https://ripemangobox.github.io/ReactDance/)] [[Paper](https://arxiv.org/abs/2505.05589)] [[Contact](mailto:ripemangobox@gmail.com)]
 
