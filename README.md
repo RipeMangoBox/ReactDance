@@ -21,6 +21,12 @@ ReactDance tackles long-form *reactive* dance generation, where a dancer respond
 
 ---
 
+## Download the Dataset
+
+Download `ReactDance_data_lazy_minimal.zip` from [Hugging Face](https://huggingface.co/datasets/RipeMangoBox/ReactDance) and extract it in the repository root. The resulting `data_lazy/` directory contains 133 training pairs, 34 test pairs, music features, test-set audio, and normalization statistics.
+
+---
+
 ## Citation
 
 If you use this repository in your research, please cite:
