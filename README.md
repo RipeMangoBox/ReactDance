@@ -21,11 +21,89 @@ ReactDance tackles long-form *reactive* dance generation, where a dancer respond
 
 ---
 
+## Installation and Setup
+
+We recommend Linux, Python 3.10, and PyTorch 2.1 with CUDA 12.1.
+
+```bash
+conda env create -f environment.yml
+conda activate reactdance
+```
+
+Run the commands below from the repository root. Paths in the configs and commands are relative to that root.
+
 ## Download the Dataset
 
-Download `ReactDance_data_lazy_minimal.zip` from [Hugging Face](https://huggingface.co/datasets/RipeMangoBox/ReactDance) and extract it in the repository root. The resulting `data_lazy/` directory contains 133 training pairs, 34 test pairs, music features, test-set audio, and normalization statistics.
+Download `ReactDance_data_lazy_minimal.zip` from [Hugging Face](https://huggingface.co/datasets/RipeMangoBox/ReactDance) and extract it in the repository root. The resulting `data_lazy/` directory contains 133 training pairs, 34 test pairs, music features, test-set audio, and normalization statistics. The full distribution includes this directory.
 
 ---
+
+## Download the Checkpoints
+
+| Model | Checkpoint |
+| --- | --- |
+| HFSQ | [hfsq.ckpt](https://huggingface.co/datasets/RipeMangoBox/ReactDance/resolve/main/checkpoints/hfsq.ckpt) |
+| ReactDance | [reactdance.ckpt](https://huggingface.co/datasets/RipeMangoBox/ReactDance/resolve/main/checkpoints/reactdance.ckpt) |
+
+The full distribution includes both files. To download them into a source checkout, run the following commands.
+
+```bash
+curl -fL --create-dirs -o results/lightning_log/HFSQ/version_0/hfsq.ckpt \
+  https://huggingface.co/datasets/RipeMangoBox/ReactDance/resolve/main/checkpoints/hfsq.ckpt
+curl -fL --create-dirs -o results/lightning_log/ReactDance/version_0/reactdance.ckpt \
+  https://huggingface.co/datasets/RipeMangoBox/ReactDance/resolve/main/checkpoints/reactdance.ckpt
+```
+
+---
+
+## Training
+
+### Stage One: HFSQ
+
+```bash
+python hfsq.py --config configs/hfsq.yaml
+```
+
+### Stage Two: ReactDance
+
+```bash
+python reactdance.py --config configs/reactdance.yaml
+```
+
+Each entry point loads the config shown above by default. To change the batch size, optimizer, learning rate, training length, or GPU settings, edit the YAML or pass another file with `--config`. Stage Two uses the latest HFSQ checkpoint by default. Set `hfsq_checkpoint` in the YAML to select a specific one.
+
+Runs are saved under `results/lightning_log/<Model>/version_N/`. Each save writes a numbered weight file and a matching `.state.pt` training-state file. Keep both and pass `--resume` the `.ckpt` path to continue a run. Inference only needs the `.ckpt`.
+
+```bash
+tensorboard --logdir results/lightning_log
+```
+
+---
+
+## Inference
+
+These commands reconstruct or generate all 34 sequences in the test set using the released checkpoints.
+
+```bash
+python hfsq.py --mode sample --checkpoint results/lightning_log/HFSQ/version_0/hfsq.ckpt
+python reactdance.py --mode sample --checkpoint results/lightning_log/ReactDance/version_0/reactdance.ckpt
+```
+
+Results are written to `results/lightning_log/<Model>/evaluation/version_0/<checkpoint-name>/`. The `pos3d_npy/` directory contains paired motion files, with `*_00.npy` for the follower and `*_01.npy` for the leader.
+
+---
+
+## Evaluation and Rendering
+
+Inference writes the full-test-set metrics to `metrics.json`. Use the commands below to recompute metrics or render the full test set from saved predictions. Rendered MP4s are saved in `videos/` alongside the motion files.
+
+```bash
+python hfsq.py --mode evaluate --checkpoint results/lightning_log/HFSQ/version_0/hfsq.ckpt
+python reactdance.py --mode evaluate --checkpoint results/lightning_log/ReactDance/version_0/reactdance.ckpt
+
+python hfsq.py --mode render --checkpoint results/lightning_log/HFSQ/version_0/hfsq.ckpt
+python reactdance.py --mode render --checkpoint results/lightning_log/ReactDance/version_0/reactdance.ckpt
+```
 
 ## Citation
 
