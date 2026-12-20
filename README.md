@@ -109,13 +109,18 @@ python reactdance.py --mode render --checkpoint results/lightning_log/ReactDance
 
 If you use this repository in your research, please cite:
 
-```text
+```bibtex
 @inproceedings{lin2026reactdance,
-  title={ReactDance: Hierarchical Representation for High-Fidelity and Coherent Long-Form Reactive Dance Generation},
-  author={Jingzhong Lin and Xinru Li and Yuanyuan Qi and Bohao Zhang and Wenxiang Liu and Kecheng Tang and Wenxuan Huang and Xiangfeng Xu and Bangyan Li and Changbo Wang and Gaoqi He},
-  booktitle={The Fourteenth International Conference on Learning Representations},
-  year={2026},
-  url={https://openreview.net/forum?id=FvMyAMbbX0}
+  title     = {{ReactDance}: Hierarchical Representation for High-Fidelity and Coherent Long-Form Reactive Dance Generation},
+  author    = {Lin, Jingzhong and Li, Xinru and Qi, Yuanyuan and Zhang, Bohao
+               and Liu, Wenxiang and Tang, Kecheng and Huang, Wenxuan and Xu, Xiangfeng
+               and Li, Bangyan and Wang, Changbo and He, Gaoqi},
+  booktitle = {International Conference on Learning Representations},
+  editor    = {C. Vondrick and B. Hariharan and C. Raffel and L. Pinto and D. Yang and A. Faust},
+  volume    = {2026},
+  pages     = {153392--153410},
+  year      = {2026},
+  url       = {https://proceedings.iclr.cc/paper_files/paper/2026/file/f90739259389b2bea217f84d1edfd4c4-Paper-Conference.pdf}
 }
 ```
 
